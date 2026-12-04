@@ -183,6 +183,24 @@
         .cta{padding:12px 18px; font-size:13px;}
     }
     .fcount{ margin-top:10px; font-size:12px; opacity:.55; letter-spacing:.5px; }
+
+    .reward-wrap{display:flex; justify-content:center; margin:30px 0 6px;}
+    .reward-btn{
+        display:inline-flex; align-items:center; gap:7px; padding:11px 22px; border-radius:999px;
+        background:linear-gradient(135deg,#1a2238,#0f172a); color:#fbd38d; font-size:13px; font-weight:800;
+        border:1px solid rgba(251,191,36,.45); cursor:pointer; letter-spacing:.4px;
+        box-shadow:0 6px 20px rgba(251,191,36,.12);
+    }
+    .reward-btn:active{transform:translateY(1px);}
+    .rmodal{position:fixed; inset:0; background:rgba(3,7,18,.86); z-index:9999; display:flex; align-items:center; justify-content:center; padding:18px;}
+    .rmodal.hidden{display:none;}
+    .rbox{background:#0b1220; border:1px solid #24304a; border-radius:18px; padding:20px 18px 16px; width:100%; max-width:330px; text-align:center; color:#e2e8f0;}
+    .rbox h3{margin:0 0 8px; font-size:16px; font-weight:900; color:#fbbf24;}
+    .rbox p{margin:0 0 12px; font-size:12px; line-height:1.7; color:#94a3b8;}
+    .rqwrap{background:#fff; border-radius:12px; padding:10px; display:inline-block; margin:2px 0 10px;}
+    .rqwrap img{display:block; width:190px; height:190px; object-fit:contain; image-rendering:pixelated;}
+    .rnote{font-size:11px; color:#64748b; line-height:1.7; margin-top:4px;}
+    .rclose{margin-top:12px; width:100%; padding:11px; border-radius:10px; border:1px solid #24304a; background:#131c31; color:#cbd5e1; font-size:13px; font-weight:700; cursor:pointer;}
 </style>
 <script charset="UTF-8" id="LA_COLLECT" src="https://sdk.51.la/js-sdk-pro.min.js"></script>
 <script>LA.init({id:"3S211TwFZ7iz5oft",ck:"3S211TwFZ7iz5oft",autoTrack:true})</script>
@@ -278,7 +296,7 @@
         <ul>
             <li><i>✓</i><span>站内<strong>没有充值入口</strong>，任何地方都买不到筹码，虚拟积分只能靠开局赠送和在游戏里玩出来。</span></li>
             <li><i>✓</i><span><strong>没有提现与兑付</strong>：积分不能换钱、不能转账、不能兑换实物或虚拟商品，离开页面就只是一串数字。</span></li>
-            <li><i>✓</i><span>没有任何真实货币、支付渠道、收款码接入，页面内也不会出现任何收付款信息。</span></li>
+            <li><i>✓</i><span>站内<strong>没有充值、没有购买</strong>：没有任何商品、道具、会员或服务可买；页面唯一的收付款入口是底部的「☕ 请珩喝杯奶茶」，那只是<strong>自愿赞助</strong>，与游戏内积分、余额、玩法结果<strong>完全无关</strong>。</span></li>
             <li><i>✓</i><span>这不是赌博平台，也不受理任何形式的对赌、代打、买卖账号——遇到这类请求请直接忽略。</span></li>
             <li><i>✓</i><span>本站不使用 Cookie 追踪、不收集个人信息、不投放广告；所有赔率、胜率与事件结果均由本地随机数即时生成，没有任何真实资金参与。</span></li>
         </ul>
@@ -295,11 +313,39 @@
     </div>
 </main>
 
+    <div class="reward-wrap">
+        <button id="rewardBtn" class="reward-btn" type="button">&#9749; 请珩喝杯奶茶</button>
+    </div>
+
 <footer>
     <div class="fbrand">珩の虚拟娱乐城 · 单文件零依赖 · 纯虚拟积分娱乐模拟</div>
     <div class="fmeta">Game by 珩 · Built on GitHub Pages · 仅供娱乐</div>
 
 </footer>
 
+
+<div id="rewardModal" class="rmodal hidden" role="dialog" aria-modal="true" aria-label="赞赏支持">
+    <div class="rbox">
+        <h3>&#9749; 请珩喝杯奶茶</h3>
+        <p>全部玩法免费，站内不收钱、不充值。<br>赞赏纯属自愿支持，金额随意，不赞赏也完全不影响游玩。</p>
+        <div class="rqwrap"><img id="rewardQR" src="reward.png" alt="微信赞赏码" loading="lazy"></div>
+        <p id="rewardTip">微信扫一扫 · 赞赏后记得留句话，我会看到。</p>
+        <div class="rnote">赞赏属于无偿赠与，<b>与游戏积分、余额、玩法结果无任何关系</b>，不兑换、不购买任何虚拟物品或服务，也不构成任何投资、对赌或收益承诺。未成年人请勿赞赏。</div>
+        <button class="rclose" type="button" id="rewardClose">关闭</button>
+    </div>
+</div>
+
+<script>
+(function(){
+    var m = document.getElementById('rewardModal'), b = document.getElementById('rewardBtn'), q = document.getElementById('rewardQR'), tip = document.getElementById('rewardTip');
+    if (!m || !b) return;
+    if (q) q.addEventListener('error', function(){ q.style.display='none'; if (q.parentNode) q.parentNode.style.display='none'; if (tip) tip.textContent = '赞赏通道正在准备中，稍后再来。'; });
+    b.addEventListener('click', function(){ m.classList.remove('hidden'); });
+    var close = function(){ m.classList.add('hidden'); };
+    document.getElementById('rewardClose').addEventListener('click', close);
+    m.addEventListener('click', function(e){ if (e.target === m) close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+})();
+</script>
 </body>
 </html>
