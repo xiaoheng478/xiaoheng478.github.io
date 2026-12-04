@@ -1,1 +1,298 @@
-<!doctype html><title>heng</title>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>珩の虚拟娱乐城 · 纯虚拟积分街机娱乐模拟器</title>
+<meta name="description" content="珩の虚拟娱乐城是一个纯虚拟积分的街机娱乐模拟器：零依赖单文件游戏、无充值入口、无提现兑付、无任何现实价值，仅供娱乐。">
+<style>
+    :root{
+        --bg:#05080f; --bg2:#070b14; --card:#0f172a; --line:#1e293b;
+        --cy:#22d3ee; --gold:#fbbf24; --pur:#a855f7; --green:#34d399; --red:#fb7185;
+        --txt:#e2e8f0; --sub:#94a3b8; --dim:#64748b;
+    }
+    *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+    html{scroll-behavior:smooth;}
+    body{
+        margin:0; background:
+            radial-gradient(1200px 600px at 15% -10%, rgba(34,211,238,.14), transparent 60%),
+            radial-gradient(900px 500px at 90% 5%, rgba(168,85,247,.14), transparent 60%),
+            radial-gradient(800px 500px at 50% 100%, rgba(251,191,36,.08), transparent 60%),
+            var(--bg);
+        color:var(--txt);
+        font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+        line-height:1.7; -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit; text-decoration:none;}
+
+    /* ===== 顶部导航（sticky） ===== */
+    nav{
+        position:sticky; top:0; z-index:50;
+        display:flex; align-items:center; justify-content:space-between; gap:10px;
+        padding:12px 16px; background:rgba(5,8,15,.82); backdrop-filter:blur(14px);
+        border-bottom:1px solid rgba(34,211,238,.18);
+    }
+    nav .brand{display:flex; align-items:center; gap:8px; font-weight:900; font-size:14px; letter-spacing:.5px;}
+    nav .brand i{
+        display:inline-block; width:20px; height:20px; border-radius:6px;
+        background:linear-gradient(135deg,var(--gold),var(--cy)); box-shadow:0 0 14px rgba(34,211,238,.5);
+    }
+    nav .enter{
+        padding:8px 14px; border-radius:999px; font-size:12.5px; font-weight:900; white-space:nowrap;
+        background:linear-gradient(135deg,var(--gold),#f59e0b); color:#1a1206;
+        box-shadow:0 6px 18px rgba(251,191,36,.25);
+    }
+    nav .enter:active{transform:scale(.97);}
+
+    main{max-width:760px; margin:0 auto; padding:0 16px 0;}
+
+    /* ===== Hero ===== */
+    .hero{padding:38px 0 26px; text-align:center;}
+    .hero .tag{
+        display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px;
+        font-size:11.5px; color:#7dd3fc; border:1px solid rgba(34,211,238,.4);
+        background:rgba(34,211,238,.1); margin-bottom:16px; font-weight:700;
+    }
+    .hero .tag em{font-style:normal; color:var(--green);}
+    h1{
+        font-size:30px; line-height:1.35; font-weight:900; margin:0 0 12px; letter-spacing:-.5px;
+        background:linear-gradient(100deg,var(--gold),var(--cy) 45%,var(--pur));
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .hero .lead{font-size:14px; color:var(--sub); margin:0 auto; max-width:560px;}
+    .hero .lead b{color:#e2e8f0;}
+    .cta-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:22px;}
+    .cta{
+        display:inline-flex; align-items:center; gap:7px; padding:13px 22px; border-radius:14px;
+        font-size:14px; font-weight:900; border:1px solid transparent;
+    }
+    .cta.primary{
+        background:linear-gradient(135deg,#22d3ee,#0ea5e9); color:#04121b;
+        box-shadow:0 10px 26px rgba(34,211,238,.28);
+    }
+    .cta.ghost{border-color:#1e293b; background:#0f172a; color:var(--sub);}
+    .cta:active{transform:scale(.98);}
+
+    /* ===== 数据条 ===== */
+    .facts{
+        display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:26px;
+        background:rgba(15,23,42,.6); border:1px solid var(--line); border-radius:16px; padding:14px 10px;
+    }
+    .facts div{text-align:center; font-size:10.5px; color:var(--dim);}
+    .facts b{display:block; font-size:17px; font-weight:900; color:var(--txt); margin-bottom:2px; font-variant-numeric:tabular-nums;}
+    .facts b.ok{color:var(--green);}
+
+    /* ===== 通用区块 ===== */
+    section{margin-top:34px;}
+    .sec-head{display:flex; align-items:center; gap:9px; margin-bottom:12px;}
+    .sec-head .dot{width:6px; height:6px; border-radius:99px; background:var(--cy); box-shadow:0 0 10px var(--cy);}
+    .sec-head h2{font-size:17px; font-weight:900; margin:0; letter-spacing:.2px;}
+    .sec-head span{margin-left:auto; font-size:11px; color:var(--dim);}
+    .sec-lead{font-size:13px; color:var(--sub); margin:0 0 14px;}
+
+    /* 玩法卡片 */
+    .games{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+    .game{
+        background:linear-gradient(160deg,#0f172a,#0b1220); border:1px solid var(--line);
+        border-radius:14px; padding:13px 12px;
+    }
+    .game .em{font-size:20px; line-height:1;}
+    .game .nm{font-size:13.5px; font-weight:900; margin:7px 0 3px; display:block;}
+    .game .ds{font-size:11.5px; color:var(--sub); display:block; line-height:1.6;}
+
+    /* 模式卡 */
+    .modes{display:flex; flex-direction:column; gap:10px;}
+    .mode{
+        display:flex; gap:12px; align-items:flex-start; padding:14px; border-radius:14px;
+        border:1px solid var(--line); background:#0b1220;
+    }
+    .mode.free{border-color:rgba(52,211,153,.35);}
+    .mode.survival{border-color:rgba(251,113,133,.35);}
+    .mode.biz{border-color:rgba(251,191,36,.35);}
+    .mode .ic{font-size:22px; line-height:1.2;}
+    .mode .tt{font-size:13.5px; font-weight:900; display:block; margin-bottom:3px;}
+    .mode.free .tt{color:#6ee7b7;} .mode.survival .tt{color:#fda4af;} .mode.biz .tt{color:#fde68a;}
+    .mode .tx{font-size:11.8px; color:var(--sub); display:block; line-height:1.65;}
+
+    /* 适龄 */
+    .age{
+        display:flex; align-items:center; gap:12px; padding:14px; border-radius:14px;
+        background:#0b1220; border:1px dashed rgba(148,163,184,.35);
+    }
+    .age .badge{
+        flex:0 0 auto; width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+        border:1.5px solid var(--gold); color:var(--gold); font-weight:900; font-size:15px;
+    }
+    .age span{font-size:12px; color:var(--sub); line-height:1.7;}
+
+    /* 底部大 CTA */
+    .bigcta{
+        margin-top:30px; padding:22px 18px; border-radius:18px; text-align:center;
+        border:1px solid rgba(251,191,36,.4);
+        background:linear-gradient(150deg, rgba(251,191,36,.14), rgba(245,158,11,.03));
+    }
+    .bigcta h3{margin:0 0 6px; font-size:16px; font-weight:900; color:#fde68a;}
+    .bigcta p{margin:0 0 14px; font-size:12px; color:var(--sub);}
+    .bigcta .go{
+        display:inline-flex; align-items:center; gap:7px; padding:13px 28px; border-radius:14px;
+        font-size:14px; font-weight:900; color:#1a1206;
+        background:linear-gradient(135deg,var(--gold),#f59e0b); box-shadow:0 10px 24px rgba(251,191,36,.25);
+    }
+
+    /* ===== 免责声明（页面最底部） ===== */
+    .disclaimer{
+        margin-top:34px; border-radius:16px; padding:16px 15px;
+        border:1px solid rgba(52,211,153,.32);
+        background:linear-gradient(160deg, rgba(52,211,153,.1), rgba(52,211,153,.02));
+    }
+    .disclaimer h3{
+        margin:0 0 12px; font-size:15px; font-weight:900; color:#6ee7b7;
+        display:flex; align-items:center; gap:7px;
+    }
+    .disclaimer ul{margin:0; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:9px;}
+    .disclaimer li{font-size:12.5px; color:#cbd5e1; display:flex; gap:9px; line-height:1.65;}
+    .disclaimer li i{
+        font-style:normal; flex:0 0 auto; width:16px; height:16px; border-radius:99px;
+        background:rgba(52,211,153,.18); color:var(--green); font-size:10px; font-weight:900;
+        display:inline-flex; align-items:center; justify-content:center; margin-top:3px;
+    }
+    .warn{
+        margin-top:12px; padding:12px; border-radius:12px; font-size:11.8px; line-height:1.75;
+        background:rgba(251,113,133,.1); border:1px solid rgba(251,113,133,.3); color:#fecdd3;
+    }
+    .legal{
+        margin-top:14px; padding-top:14px; border-top:1px dashed rgba(148,163,184,.28);
+        font-size:11px; color:#64748b; line-height:1.9;
+    }
+    .legal b{color:#94a3b8; font-weight:700;}
+
+    /* 最底 footer */
+    footer{
+        margin:22px 0 0; padding:16px 16px 30px; text-align:center;
+        border-top:1px solid var(--line);
+    }
+    footer .fbrand{font-size:12px; color:#475569; letter-spacing:.3px;}
+    footer .fmeta{font-size:10.5px; color:#334155; margin-top:6px;}
+
+    @media (max-width:420px){
+        h1{font-size:26px;}
+        .hero{padding:30px 0 20px;}
+        .facts{grid-template-columns:1fr 1fr; gap:12px 6px;}
+        .cta{padding:12px 18px; font-size:13px;}
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="brand"><i></i><span>珩の虚拟娱乐城</span></div>
+    <a class="enter" href="https://xiaoheng478.github.io/neon-virtual-casino/">进入游戏 ›</a>
+</nav>
+
+<main>
+    <!-- ===== Hero ===== -->
+    <div class="hero">
+        <div class="tag">🎮 纯虚拟积分 · <em>零充值 · 零提现</em></div>
+        <h1>一城街机，<br>只玩虚拟积分</h1>
+        <p class="lead">
+            这是一个<b>单文件、零依赖</b>的街机娱乐模拟器：五种玩法、两种模式、外加一门做生意的小玩法，
+            所有筹码都是<b>没有任何现实价值的虚拟积分</b>，赢来的分只能继续玩，不能换钱，也兑不了任何东西。
+        </p>
+        <div class="cta-row">
+            <a class="cta primary" href="https://xiaoheng478.github.io/neon-virtual-casino/">▶ 直接开玩</a>
+            <a class="cta ghost" href="#games">看看有什么玩法</a>
+        </div>
+        <div class="facts">
+            <div><b>5</b>种街机玩法</div>
+            <div><b>2</b>种游玩模式</div>
+            <div><b>6</b>种产业投资</div>
+            <div><b class="ok">0</b>充值 / 提现入口</div>
+        </div>
+    </div>
+
+    <!-- ===== 玩法 ===== -->
+    <section id="games">
+        <div class="sec-head"><span class="dot"></span><h2>里面能玩什么</h2><span>胜率赔率每局随机浮动</span></div>
+        <div class="games">
+            <div class="game"><span class="em">🎰</span><span class="nm">经典老虎机</span><span class="ds">三连高倍头奖，每局概率随机</span></div>
+            <div class="game"><span class="em">🎡</span><span class="nm">幸运大转盘</span><span class="ds">扇区权重每轮重排，押中就转</span></div>
+            <div class="game"><span class="em">🐎</span><span class="nm">极速赛马</span><span class="ds">五匹马各带随机胜率，押冠军</span></div>
+            <div class="game"><span class="em">🔵</span><span class="nm">幸运弹珠台</span><span class="ds">落槽倍数每球浮动，路径全随机</span></div>
+            <div class="game"><span class="em">🧨</span><span class="nm">踩地雷</span><span class="ds">六步生死路，逐格加倍数随时收手</span></div>
+            <div class="game"><span class="em">🏦</span><span class="nm">虚拟银行</span><span class="ds">积分不够可以借，负债也算分</span></div>
+        </div>
+    </section>
+
+    <!-- ===== 模式 ===== -->
+    <section>
+        <div class="sec-head"><span class="dot"></span><h2>两种游玩模式</h2><span>开局前选一个</span></div>
+        <p class="sec-lead">两种模式各自独立记账：自由模式的钱只能投自由模式的产业，生存模式同理。</p>
+        <div class="modes">
+            <div class="mode free">
+                <span class="ic">🎲</span>
+                <div>
+                    <span class="tt">自由模式</span>
+                    <span class="tx">沙盒玩法，没有天数限制。积分随手花、随手借，输光了一键重置回 500 分，纯粹的放松型乱玩。</span>
+                </div>
+            </div>
+            <div class="mode survival">
+                <span class="ic">💀</span>
+                <div>
+                    <span class="tt">生存模式</span>
+                    <span class="tx">闯关玩法，每天给 5 分钟，要在时限内把积分滚到当日目标才能活到第二天，越往后目标涨得越狠，适合喜欢压力感的人。</span>
+                </div>
+            </div>
+            <div class="mode biz">
+                <span class="ic">💼</span>
+                <div>
+                    <span class="tt">投资做生意（两个模式里都能用）</span>
+                    <span class="tx">攒够分可以开店：便利店、奶茶店、网咖、电竞馆、酒店、上市公司，每天按区间产出积分，也会遇到差评、罚款、罢工这些糟心事。</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 适龄提示 ===== -->
+    <section>
+        <div class="age">
+            <div class="badge">18+</div>
+            <span>建议成年后游玩；未成年人请在监护人陪同下体验。积分输赢全是代码生成的随机数，请把它当消遣，别当成投资渠道。玩到影响作息就关掉页面，休息一下。</span>
+        </div>
+    </section>
+
+    <!-- ===== 大 CTA ===== -->
+    <div class="bigcta">
+        <h3>准备好了就去玩两把</h3>
+        <p>不用注册、不用登录、不用充值，打开就能玩，关掉什么都不留下。</p>
+        <a class="go" href="https://xiaoheng478.github.io/neon-virtual-casino/">▶ 进入游戏</a>
+    </div>
+
+    <!-- ===== 免责声明（页面最底部） ===== -->
+    <div class="disclaimer">
+        <h3>✅ 免责声明：本站只做游戏，明确不做这些</h3>
+        <ul>
+            <li><i>✓</i><span>站内<strong>没有充值入口</strong>，任何地方都买不到筹码，虚拟积分只能靠开局赠送和在游戏里玩出来。</span></li>
+            <li><i>✓</i><span><strong>没有提现与兑付</strong>：积分不能换钱、不能转账、不能兑换实物或虚拟商品，离开页面就只是一串数字。</span></li>
+            <li><i>✓</i><span>没有任何真实货币、支付渠道、收款码接入，页面内也不会出现任何收付款信息。</span></li>
+            <li><i>✓</i><span>这不是赌博平台，也不受理任何形式的对赌、代打、买卖账号——遇到这类请求请直接忽略。</span></li>
+            <li><i>✓</i><span>本站不使用 Cookie 追踪、不收集个人信息、不投放广告；所有赔率、胜率与事件结果均由本地随机数即时生成，没有任何真实资金参与。</span></li>
+        </ul>
+        <div class="warn">
+            ⚠️ 提醒：本站纯粹是个人写着玩的娱乐模拟器，玩法外壳模仿街机厅，但<strong>不具备任何博彩功能，也不构成任何形式的博彩服务</strong>。
+            如果你在任何平台遇到声称能「充值提现」「兑换实物」的同名页面，那都不是这个站，请立刻离开。
+        </div>
+        <div class="legal">
+            <b>免责条款：</b>本站为个人非营利性质的技术练习与娱乐项目，页面内容及玩法不构成任何形式的投资建议、收益承诺或博彩服务。
+            因个人理解偏差、误操作或第三方平台传播产生的任何纠纷与损失，本站不承担责任。若您所在地区对模拟类游戏有额外限制，请以当地法律法规为准，并停止使用。
+            <br><b>内容说明：</b>游戏内全部数值为虚构设定，与真实赔率、真实赛事、真实产业无任何关联。
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="fbrand">珩の虚拟娱乐城 · 单文件零依赖 · 纯虚拟积分娱乐模拟</div>
+    <div class="fmeta">Game by 珩 · Built on GitHub Pages · 仅供娱乐</div>
+</footer>
+
+</body>
+</html>
