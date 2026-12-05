@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta name="referrer" content="no-referrer">
-<script>/* 防套壳：被别人用 iframe 嵌进自己网站时直接跳出 */if (self !== top) { try { top.location.href = self.location.href; } catch (e) { document.documentElement.style.display = 'none'; } }</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+<script>/* 防套壳：被 iframe 嵌入时跳出；跳出失败则整页清空 */if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { try { window.top.location = window.location.href; } catch (e2) { document.documentElement.innerHTML = ""; } } }</script>
 
 <meta charset="UTF-8">
 <script>if(location.protocol==="http:"){location.replace("https://"+location.host+location.pathname+location.search+location.hash);}</script>
